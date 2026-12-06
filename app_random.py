@@ -291,3 +291,21 @@ st.sidebar.metric(
 st.sidebar.write(
     "CSVに問題を追加すると、出題対象も増えます。"
 )
+
+# =====================================
+# YouTube・noteへのリンク
+# =====================================
+
+st.divider()
+
+st.subheader("📚 むさの算数学習コンテンツ")
+
+st.markdown(
+    """
+    ### 🎥 YouTube
+    [中学受験 塾 by むさ](https://www.youtube.com/channel/UCLRSIwS6mGemdKWtP71rI5Q)
+
+    ### 📖 note
+    [むさの中学受験算数教材](https://note.com/musasansu_001)
+    """
+)
