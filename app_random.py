@@ -4,6 +4,54 @@ import pandas as pd
 import random
 import uuid
 
+
+import re
+
+def normalize_answer(value):
+
+    value = str(value).strip()
+
+    # カンマ、空白を除去
+    value = value.replace(",", "")
+    value = value.replace("，", "")
+    value = value.replace(" ", "")
+    value = value.replace("　", "")
+
+    # 3分30秒 → 210秒
+    match = re.fullmatch(
+        r"(\d+)分(?:(\d+(?:\.\d+)?)秒?)?",
+        value
+    )
+
+    if match:
+        minutes = float(match.group(1))
+        seconds = float(match.group(2) or 0)
+        return minutes * 60 + seconds
+
+    # 3:30 → 210秒
+    match = re.fullmatch(
+        r"(\d+):(\d+(?:\.\d+)?)",
+        value
+    )
+
+    if match:
+        return float(match.group(1)) * 60 + float(match.group(2))
+
+    # 3.5分 → 210秒
+    match = re.fullmatch(
+        r"(\d+(?:\.\d+)?)分",
+        value
+    )
+
+    if match:
+        return float(match.group(1)) * 60
+
+    # 数字のみ
+    try:
+        return float(value)
+    except ValueError:
+        return value
+
 # =====================================
 # ページ設定
 # =====================================
@@ -193,8 +241,9 @@ if "quiz_questions" in st.session_state:
             )
 
             is_correct = (
-                user_answer == correct_answer
-                and user_answer != ""
+               normalize_answer(user_answer)
+               == normalize_answer(correct_answer)
+               and user_answer != ""
             )
 
             results.append({
@@ -302,10 +351,10 @@ st.subheader("📚 むさの算数学習コンテンツ")
 
 st.markdown(
     """
-    ### 🎥 YouTube
-    [中学受験 塾 by むさ](https://www.youtube.com/channel/UCLRSIwS6mGemdKWtP71rI5Q)
+    ### 🎥 YouTube  学校別の予想問題の解説動画を投稿してます
+    [中学受験 塾 by むさ](https://www.youtube.com/channel/UCLRSIwS6mGemdKWtP71rI5Q) 
 
-    ### 📖 note
+    ### 📖 note　学校別の予想問題、解答用紙、解答、解説を記載してます
     [むさの中学受験算数教材](https://note.com/musasansu_001)
     """
 )
